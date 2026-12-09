@@ -292,21 +292,49 @@ h1 {
 
 @media (max-width: 760px) {
     .side-menu {
-        width: 64px;
+        width: 0;
+        border-right: 0;
+        background: transparent;
+        box-shadow: none;
+        transition: none;
     }
 
     .side-menu:hover {
-        width: 64px;
+        width: 0;
     }
 
     .side-menu.is-open,
     .side-menu.is-open:hover {
         width: min(280px, calc(100vw - 32px));
+        background: rgba(8, 11, 29, 0.98);
+        border-right: 1px solid rgba(193, 151, 220, 0.18);
+        box-shadow: 18px 0 50px rgba(3, 4, 15, 0.32);
+        transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .menu-toggle {
+        position: fixed;
+        z-index: 60;
+        top: 14px;
+        left: 14px;
         width: 64px;
         height: 64px;
+        border: 1px solid rgba(193, 151, 220, 0.18);
+        border-radius: 50%;
+        background: rgba(8, 11, 29, 0.94);
+        box-shadow: 0 10px 30px rgba(3, 4, 15, 0.28);
+        backdrop-filter: blur(10px);
+    }
+
+    .side-menu.is-open .menu-toggle {
+        position: absolute;
+        top: 0;
+        left: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        backdrop-filter: none;
     }
 
     .menu-toggle span:nth-child(2),
