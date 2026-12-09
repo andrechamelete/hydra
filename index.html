@@ -28,7 +28,25 @@
     </head>
 
     <body>
-        <main>
+        <nav class="side-menu" id="side-menu" aria-label="Menu principal">
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="menu-links" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="menu-links" id="menu-links">
+                <li><a href="#home" aria-current="page"><span class="menu-label">Home</span></a></li>
+                <li><a href="#atletas"><span class="menu-label">Atletas</span></a></li>
+                <li><a href="#titulos"><span class="menu-label">Títulos</span></a></li>
+                <li><a href="#rugby"><span class="menu-label">O Rugby</span></a></li>
+                <li><a href="#agenda"><span class="menu-label">Agenda</span></a></li>
+                <li><a href="#patrocinadores"><span class="menu-label">Patrocinadores</span></a></li>
+            </ul>
+        </nav>
+        <button class="menu-backdrop" id="menu-backdrop" type="button" aria-label="Fechar menu"></button>
+
+        <main id="home">
             <div class="glow glow-one"></div>
             <div class="glow glow-two"></div>
 
@@ -42,5 +60,31 @@
                 <p class="subtitle">Estamos preparando o novo site.</p>
             </div>
         </main>
+
+        <script>
+            const menu = document.getElementById("side-menu");
+            const menuToggle = document.getElementById("menu-toggle");
+            const menuBackdrop = document.getElementById("menu-backdrop");
+
+            function setMenu(open) {
+                menu.classList.toggle("is-open", open);
+                menuToggle.setAttribute("aria-expanded", String(open));
+                menuToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+            }
+
+            menuToggle.addEventListener("click", () => {
+                setMenu(!menu.classList.contains("is-open"));
+            });
+
+            menuBackdrop.addEventListener("click", () => setMenu(false));
+
+            document.querySelectorAll(".menu-links a").forEach((link) => {
+                link.addEventListener("click", () => setMenu(false));
+            });
+
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape") setMenu(false);
+            });
+        </script>
     </body>
 </html>
