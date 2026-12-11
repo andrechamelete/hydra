@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Conheça os atletas do Hydra Rugby.">
+        <link rel="icon" type="image/png" href="favicon.png">
+        <title>Atletas | Hydra Rugby</title>
+
+        <link rel="stylesheet" href="index.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    </head>
+
+    <body>
+        <site-header></site-header>
+        <site-side-menu></site-side-menu>
+
+        <main class="athletes-page">
+            <section class="athletes-content" aria-labelledby="athletes-title">
+                <h1 class="athletes-title" id="athletes-title">Atletas</h1>
+                <div class="athletes-grid" id="athletes-grid"></div>
+                <p class="athletes-empty" id="athletes-empty">As informações dos atletas serão adicionadas em breve.</p>
+            </section>
+        </main>
+
+        <template id="athlete-card-template">
+            <article class="athlete-card">
+                <div class="athlete-photo">
+                    <img data-athlete-photo alt="" loading="lazy">
+                </div>
+                <div class="athlete-details">
+                    <h2 data-athlete-name></h2>
+                    <dl>
+                        <div>
+                            <dt>Idade</dt>
+                            <dd data-athlete-age></dd>
+                        </div>
+                        <div>
+                            <dt>Posição</dt>
+                            <dd data-athlete-position></dd>
+                        </div>
+                        <div>
+                            <dt>No rugby desde</dt>
+                            <dd data-athlete-since></dd>
+                        </div>
+                    </dl>
+                </div>
+            </article>
+        </template>
+
+        <site-footer></site-footer>
+        <script src="site-components.js"></script>
+        <script src="atletas.js"></script>
+    </body>
+</html>

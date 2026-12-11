@@ -37,16 +37,25 @@ document.querySelector("site-side-menu").innerHTML = `
             <span></span>
         </button>
         <ul class="menu-links" id="menu-links">
-            <li><a href="./" aria-current="page"><span class="menu-label">Home</span></a></li>
-            <li><a href="./#atletas"><span class="menu-label">Atletas</span></a></li>
-            <li><a href="./#titulos"><span class="menu-label">Títulos</span></a></li>
-            <li><a href="./#rugby"><span class="menu-label">O Rugby</span></a></li>
-            <li><a href="./#agenda"><span class="menu-label">Agenda</span></a></li>
-            <li><a href="./#patrocinadores"><span class="menu-label">Patrocinadores</span></a></li>
+            <li><a href="./index.html"><span class="menu-label">Home</span></a></li>
+            <li><a href="./index.html#historia"><span class="menu-label">História</span></a></li>
+            <li><a href="./index.html#titulos"><span class="menu-label">Títulos</span></a></li>
+            <li><a href="./index.html#rugby"><span class="menu-label">O Rugby</span></a></li>
+            <li><a href="./atletas.html"><span class="menu-label">Atletas</span></a></li>
+            <li><a href="./index.html#agenda"><span class="menu-label">Agenda</span></a></li>
+            <li><a href="./index.html#patrocinadores"><span class="menu-label">Produtos</span></a></li>
+            <li><a href="./index.html#patrocinadores"><span class="menu-label">Patrocinadores</span></a></li>
         </ul>
     </nav>
     <button class="menu-backdrop" id="menu-backdrop" type="button" aria-label="Fechar menu"></button>
 `;
+
+document.querySelectorAll(".menu-links a").forEach((link) => {
+    const linkUrl = new URL(link.href, window.location.href);
+    if (linkUrl.pathname === window.location.pathname && linkUrl.hash === window.location.hash) {
+        link.setAttribute("aria-current", "page");
+    }
+});
 
 const sponsorLinks = siteConfig.sponsors.map(({ name, logo, url }) =>
     `<a class="sponsor-link" href="${url}" aria-label="${name}" target="_blank" rel="noopener noreferrer"><img src="${logo}" alt="${name}"></a>`
